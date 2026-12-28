@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michael & Nancy | Engagement Outing</title>
+<meta property="og:title" content="Michael & Nancy | Engagement Outing"><meta property="og:description" content="Two Hearts, One Beautiful Story...">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><style>
+#cover{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 1rem 7vh;background:linear-gradient(transparent 45%,rgba(30,22,14,.88)),url(photo1.jpg) center 45%/cover;color:#fff;transition:opacity 1.2s,transform 1.2s,visibility 1.2s}
+#cover h1{color:var(--champ)}#cover button{animation:glow 2.4s infinite}#cover.gone{opacity:0;transform:scale(1.08);visibility:hidden}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(239,226,200,.25)}}
+.petal{position:fixed;top:-20px;color:#d9b8a8;pointer-events:none;animation:fall linear infinite;z-index:6}@keyframes fall{to{transform:translate(50px,105vh) rotate(360deg)}}
+.card{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;border-radius:200px 200px 12px 12px;padding:3.5rem 1.2rem 2rem;background:var(--white)}
+.min{background:var(--champ);padding:1rem;border-radius:8px;font-size:1.35rem;font-weight:600;margin-top:1rem}
+#count{display:flex;justify-content:center;gap:1.2rem;margin-top:1.8rem}#count b{display:block;font-size:2.2rem;color:var(--gold)}
+#slide{width:100%;aspect-ratio:3/4;object-fit:cover;border:8px solid var(--white);box-shadow:0 10px 30px #0002;cursor:zoom-in;transition:opacity .6s}
+#full{position:fixed;inset:0;background:#000e;z-index:9;display:flex;align-items:center;justify-content:center;cursor:zoom-out}#full img{max-width:96%;max-height:94%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="cover"><h1>Michael &amp; Nancy</h1><p>"Two Hearts, One Beautiful Story..."</p><button id="open">Open Invitation</button></div>
+<main>
+<section><div class="card"><h2>We're Celebrating Love!</h2>
+<p>Some moments become even more special when shared with the people we love.</p><p>We would love for you to join us as we celebrate this beautiful new chapter together!</p>
+<h1>Michael &amp; Nancy</h1><p>Engagement Outing</p></div></section>
+<section><h2>The Details</h2><p>Friday, January 15, 2027<br>7:00 PM<br>Lorraine</p><p class="min">Minimum Charge: EGP 1,250 per person</p><div id="count"></div></section>
+<section id="gallery"><h2>Our Moments</h2><img id="slide" src="photo1.jpg" alt="Michael and Nancy"><div id="nav"><button class="alt" data-s="-1" aria-label="Previous photo">‹</button><button class="alt" data-s="1" aria-label="Next photo">›</button></div></section>
+<section><h2>Where to Find Us</h2><p><b>Lorraine</b><br>Friday, January 15, 2027<br>7:00 PM</p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.bing.com/maps?&amp;mepi=149~~Embedded~Address_Link&amp;ty=18&amp;q=Lorraine&amp;ss=ypid.YNA5F41590EECC8F7A&amp;ppois=30.091737747192383_31.34098876953125_Lorraine_YNA5F41590EECC8F7A~&amp;cp=30.091738~31.340988&amp;v=2&amp;sV=1&amp;FORM=MPSRPL">Get Directions</a></section>
+<section><h2>Will You Be Celebrating With Us?</h2><p>Your presence would make our special day even more memorable!</p><p class="min">Minimum Charge: EGP 1,250 per person</p>
+<form id="form"><p>Will you be joining us?</p>
+<button type="button" class="alt" data-a="Attend">Yes, I'll Be There!</button><button type="button" class="alt" data-a="Will Not Attend">Unfortunately, I Can't Make It.</button>
+<div id="f" class="hide"><label>Please enter your full name:<input id="name" required maxlength="80"></label>
+<div id="p"><label>Are you bringing a Plus One?<select id="plus" required><option value="">Choose</option><option>Yes</option><option>No</option></select></label>
+<label id="pn" class="hide">Please enter your Plus One's full name:<input id="plusName" maxlength="80"></label></div>
+<button id="send">Send RSVP</button></div><p id="err" role="alert"></p></form>
+<div id="done" class="hide"><h2 id="msg"></h2><button id="edit">Update my RSVP</button><button id="other" class="alt">RSVP for someone else</button></div></section>
+</main><div id="full" class="hide"><img alt="Full screen photo"></div>
+<script src="config.js"></script><script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+document.body.style.overflow='hidden';
+$('#open').onclick=()=>{$('#cover').classList.add('gone');document.body.style.overflow=''};
+for(let i=0;i<14;i++){const e=document.createElement('span');e.className='petal';e.textContent='❀';e.style.cssText=`left:${Math.random()*100}%;animation-duration:${9+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;document.body.append(e)}
+function tick(){let s=Math.max(0,(new Date('2027-01-15T19:00:00+02:00')-Date.now())/1000|0);$('#count').innerHTML=[['Days',86400],['Hours',3600],['Minutes',60],['Seconds',1]].map(([l,n])=>{const v=s/n|0;s%=n;return`<div><b>${v}</b>${l}</div>`}).join('')}
+tick();setInterval(tick,1000);
+let photos=['photo1.jpg'],i=0;
+function show(n){i=(n+photos.length)%photos.length;$('#slide').style.opacity=0;setTimeout(()=>{$('#slide').src=photos[i];$('#slide').style.opacity=1},300)}
+const second=new Image();second.onload=()=>{photos=['photo2.jpg','photo1.jpg'];show(0);setInterval(()=>show(i+1),5000)};second.onerror=()=>$('#nav').classList.add('hide');second.src='photo2.jpg';
+all('[data-s]').forEach(b=>b.onclick=()=>show(i+ +b.dataset.s));
+$('#slide').onclick=()=>{$('#full img').src=$('#slide').src;$('#full').classList.remove('hide')};
+$('#full').onclick=()=>$('#full').classList.add('hide');
+let answer='',prev='',saved=null;try{saved=JSON.parse(localStorage.rsvp||'null')}catch(e){}
+function choose(a){answer=a;all('[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a===a));$('#f').classList.remove('hide');const yes=a==='Attend';$('#p').classList.toggle('hide',!yes);$('#plus').required=yes;sync()}
+function sync(){const on=answer==='Attend'&&$('#plus').value==='Yes';$('#pn').classList.toggle('hide',!on);$('#plusName').required=on}
+function done(){$('#form').classList.add('hide');$('#done').classList.remove('hide');$('#msg').textContent=saved.status==='Attend'?"We can't wait to celebrate with you!":"Thank you for letting us know. You'll definitely be missed!"}
+function back(){$('#done').classList.add('hide');$('#form').classList.remove('hide')}
+all('[data-a]').forEach(b=>b.onclick=()=>choose(b.dataset.a));$('#plus').onchange=sync;
+$('#edit').onclick=()=>{back();prev=saved.name;$('#name').value=saved.name;$('#plus').value=saved.plus;$('#plusName').value=saved.plusName;choose(saved.status)};
+$('#other').onclick=()=>{back();prev='';$('#form').reset();answer='';$('#f').classList.add('hide');all('[data-a]').forEach(b=>b.classList.remove('on'))};
+$('#form').onsubmit=async e=>{e.preventDefault();const d={action:'rsvp',prev,status:answer,name:$('#name').value.trim(),plus:answer==='Attend'?$('#plus').value:'No',plusName:''};
+if(d.plus==='Yes')d.plusName=$('#plusName').value.trim();
+if(!d.name||(d.plus==='Yes'&&!d.plusName)){$('#err').textContent='Please type the full name.';return}
+$('#send').disabled=true;$('#err').textContent='Sending...';
+try{if(!SCRIPT_URL)throw 0;const r=await(await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(d)})).json();if(!r.ok)throw 0;saved=d;try{localStorage.rsvp=JSON.stringify(d)}catch(x){}$('#err').textContent='';done()}
+catch(x){$('#err').textContent='Your RSVP was not saved. Please check your connection and try again.'}$('#send').disabled=false};
+if(saved)done();
+</script></body></html>

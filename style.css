@@ -1,0 +1,11 @@
+:root{--ivory:#fbf7ef;--champ:#efe2c8;--gold:#a8864a;--ink:#3f342a;--white:#fffdf9}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font:400 1.05rem/1.7 'Cormorant Garamond',Georgia,serif;text-align:center}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2;color:var(--gold)}
+h1{font-size:clamp(3.2rem,13vw,6rem)}h2{font-size:clamp(2.3rem,9vw,3.4rem);margin-bottom:.6rem}
+section{padding:3.5rem 1.2rem;max-width:640px;margin:auto}
+section+section::before{content:"❀ ❦ ❀";display:block;color:var(--gold);margin:-1.5rem 0 1.8rem}
+button,.btn{font:600 1.05rem 'Cormorant Garamond',serif;border:1px solid var(--gold);background:var(--gold);color:#fff;padding:.8rem 1.8rem;border-radius:99px;cursor:pointer;text-decoration:none;display:inline-block;margin:.35rem;transition:.3s}
+button.alt{background:transparent;color:var(--ink)}button.on{background:var(--ink);color:#fff}button:hover{transform:translateY(-2px)}button:disabled{opacity:.5}
+input,select{width:100%;padding:.8rem 1rem;border:1px solid var(--gold);border-radius:8px;background:var(--white);font:inherit;margin:.3rem 0 1rem}
+.hide{display:none!important}

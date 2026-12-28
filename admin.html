@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>RSVP Dashboard</title>
+<link rel="stylesheet" href="style.css"><style>main{max-width:760px;margin:auto;padding:2rem 1rem}#stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin:1rem 0}#stats div{background:var(--champ);padding:1rem;border-radius:8px}#stats b{display:block;font-size:2rem}.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;margin:.5rem 0 2rem}td,th{border-bottom:1px solid var(--champ);padding:.5rem}</style></head><body><main>
+<h2>RSVP Dashboard</h2>
+<form id="login"><input id="pw" type="password" placeholder="Password" required><button>Log in</button></form><p id="err"></p>
+<div id="dash" class="hide"><div id="stats"></div>
+<h3>Final attendance list</h3><div class="wrap" id="final"></div><button id="xl">Export to Excel</button>
+<h3>All responses</h3><input id="q" placeholder="Search names"><select id="fl"><option value="">All responses</option><option>Attend</option><option>Will Not Attend</option></select><div class="wrap" id="list"></div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="config.js"></script><script>
+const $=s=>document.querySelector(s);let rows=[],pw='';
+const esc=v=>String(v).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const table=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+const H=['Guest Name','Plus One','Plus One Name'],going=()=>rows.filter(r=>r[1]==='Attend').map(r=>[r[0],r[2],r[3]]);
+function draw(){const g=going(),p=g.filter(r=>r[1]==='Yes').length;
+$('#stats').innerHTML=[['Confirmed attendees',g.length],['Declined guests',rows.length-g.length],['Plus Ones',p],['Total expected',g.length+p]].map(([l,v])=>`<div><b>${v}</b>${l}</div>`).join('');
+$('#final').innerHTML=table(H,g);const q=$('#q').value.toLowerCase(),f=$('#fl').value;
+$('#list').innerHTML=table(['Guest Name','Status','Plus One','Plus One Name','Submitted','Updated'],rows.filter(r=>(!f||r[1]===f)&&(r[0]+' '+r[3]).toLowerCase().includes(q)))}
+async function load(){try{const r=await(await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'list',password:pw})})).json();if(!r.ok)throw 0;rows=r.rows;$('#err').textContent='';$('#login').classList.add('hide');$('#dash').classList.remove('hide');draw()}catch(e){$('#err').textContent='Could not load. Check the password and the script URL.'}}
+$('#login').onsubmit=e=>{e.preventDefault();pw=$('#pw').value;load()};$('#q').oninput=$('#fl').onchange=draw;
+$('#xl').onclick=()=>{const b=XLSX.utils.book_new();XLSX.utils.book_append_sheet(b,XLSX.utils.aoa_to_sheet([H,...going()]),'Attendance');XLSX.writeFile(b,'Michael-Nancy-attendance.xlsx')};
+setInterval(()=>{if(!$('#dash').classList.contains('hide'))load()},30000);
+</script></body></html>
