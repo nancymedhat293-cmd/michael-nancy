@@ -19,9 +19,9 @@
 <section><div class="card"><h2>We're Celebrating Love!</h2>
 <p>Some moments become even more special when shared with the people we love.</p><p>We would love for you to join us as we celebrate this beautiful new chapter together!</p>
 <h1>Michael &amp; Nancy</h1><p>Engagement Outing</p></div></section>
-<section><h2>The Details</h2><p>Friday, January 15, 2027<br>7:00 PM<br>Lorraine</p><p class="min">Minimum Charge: EGP 1,250 per person</p><div id="count"></div></section>
+<section><h2>The Details</h2><p>Friday, January 15, 2027<br>6:00 PM<br>Lorraine</p><p class="min">Minimum Charge: EGP 1,250 per person</p><div id="count"></div></section>
 <section id="gallery"><h2>Our Moments</h2><img id="slide" src="photo1.jpg" alt="Michael and Nancy"><div id="nav"><button class="alt" data-s="-1" aria-label="Previous photo">‹</button><button class="alt" data-s="1" aria-label="Next photo">›</button></div></section>
-<section><h2>Where to Find Us</h2><p><b>Lorraine</b><br>Friday, January 15, 2027<br>7:00 PM</p>
+<section><h2>Where to Find Us</h2><p><b>Lorraine</b><br>Friday, January 15, 2027<br>6:00 PM</p>
 <a class="btn" target="_blank" rel="noopener" href="https://www.bing.com/maps?&amp;mepi=149~~Embedded~Address_Link&amp;ty=18&amp;q=Lorraine&amp;ss=ypid.YNA5F41590EECC8F7A&amp;ppois=30.091737747192383_31.34098876953125_Lorraine_YNA5F41590EECC8F7A~&amp;cp=30.091738~31.340988&amp;v=2&amp;sV=1&amp;FORM=MPSRPL">Get Directions</a></section>
 <section><h2>Will You Be Celebrating With Us?</h2><p>Your presence would make our special day even more memorable!</p><p class="min">Minimum Charge: EGP 1,250 per person</p>
 <form id="form"><p>Will you be joining us?</p>
@@ -37,7 +37,7 @@ const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 document.body.style.overflow='hidden';
 $('#open').onclick=()=>{$('#cover').classList.add('gone');document.body.style.overflow=''};
 for(let i=0;i<14;i++){const e=document.createElement('span');e.className='petal';e.textContent='❀';e.style.cssText=`left:${Math.random()*100}%;animation-duration:${9+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;document.body.append(e)}
-function tick(){let s=Math.max(0,(new Date('2027-01-15T19:00:00+02:00')-Date.now())/1000|0);$('#count').innerHTML=[['Days',86400],['Hours',3600],['Minutes',60],['Seconds',1]].map(([l,n])=>{const v=s/n|0;s%=n;return`<div><b>${v}</b>${l}</div>`}).join('')}
+function tick(){let s=Math.max(0,(new Date('2027-01-15T18:00:00+02:00')-Date.now())/1000|0);$('#count').innerHTML=[['Days',86400],['Hours',3600],['Minutes',60],['Seconds',1]].map(([l,n])=>{const v=s/n|0;s%=n;return`<div><b>${v}</b>${l}</div>`}).join('')}
 tick();setInterval(tick,1000);
 let photos=['photo1.jpg'],i=0;
 function show(n){i=(n+photos.length)%photos.length;$('#slide').style.opacity=0;setTimeout(()=>{$('#slide').src=photos[i];$('#slide').style.opacity=1},300)}
